@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artika Dyah Rahmaningtyas | Professional Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            300: '#7cc7fb',
+                            400: '#38a9f7',
+                            500: '#0e8ce8',
+                            600: '#026fc6',
+                            700: '#0358a0',
+                            800: '#074a83',
+                            900: '#0b3f6d',
+                            950: '#062747',
+                        },
+                        navy: {
+                            800: '#0a192f',
+                            900: '#071120',
+                            950: '#030a14'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .font-serif-title {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-pattern {
+            background-color: #ffffff;
+            background-image: radial-gradient(#0358a0 0.75px, transparent 0.75px), radial-gradient(#0358a0 0.75px, #ffffff 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            opacity: 0.98;
+        }
+        .custom-glow {
+            box-shadow: 0 10px 40px -10px rgba(2, 111, 198, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Toast Notification (Replacement for alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-32 opacity-0 transition-all duration-300 pointer-events-none flex items-center space-x-3 bg-navy-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-brand-500/30">
+        <i data-lucide="check-circle" class="w-5 h-5 text-brand-400"></i>
+        <span id="toast-message" class="text-sm font-medium">Notifikasi berhasil disalin!</span>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-white/90 backdrop-blur-md border-b border-slate-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 to-brand-500 flex items-center justify-center text-white font-serif-title font-bold text-xl shadow-md group-hover:scale-105 transition-transform">
+                    A
+                </div>
+                <div>
+                    <span class="font-bold text-slate-900 tracking-tight text-lg block leading-tight">Artika Dyah R.</span>
+                    <span class="text-xs text-brand-600 font-medium tracking-wider uppercase">Business & Finance</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                <a href="#about" class="hover:text-brand-600 transition-colors">Tentang Saya</a>
+                <a href="#experience" class="hover:text-brand-600 transition-colors">Pengalaman</a>
+                <a href="#education" class="hover:text-brand-600 transition-colors">Pendidikan</a>
+                <a href="#skills" class="hover:text-brand-600 transition-colors">Keahlian</a>
+                <a href="#contact" class="hover:text-brand-600 transition-colors">Kontak</a>
+            </nav>
+
+            <!-- Quick Action Button -->
+            <div class="hidden sm:flex items-center gap-3">
+                <a href="mailto:artikadyah05@gmail.com" class="px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition shadow-sm hover:shadow flex items-center gap-2">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span>Hubungi</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2 text-slate-600 hover:text-brand-600 focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Menu dropdown -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-b border-slate-200 px-6 py-4 shadow-xl">
+            <div class="flex flex-col space-y-4 text-base font-medium text-slate-700">
+                <a href="#about" class="mobile-link py-2 border-b border-slate-100 hover:text-brand-600">Tentang Saya</a>
+                <a href="#experience" class="mobile-link py-2 border-b border-slate-100 hover:text-brand-600">Pengalaman & Organisasi</a>
+                <a href="#education" class="mobile-link py-2 border-b border-slate-100 hover:text-brand-600">Pendidikan</a>
+                <a href="#skills" class="mobile-link py-2 border-b border-slate-100 hover:text-brand-600">Keahlian & Kemampuan</a>
+                <a href="#contact" class="mobile-link py-2 hover:text-brand-600">Kontak Langsung</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section class="relative min-h-[90vh] flex items-center py-16 lg:py-24 overflow-hidden hero-pattern">
+            <!-- Ambient Blue Glows -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-brand-200/40 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-10 right-0 w-[350px] h-[350px] bg-brand-100/50 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    
+                    <!-- Left: Profile Introduction -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs sm:text-sm font-semibold tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Terbuka untuk Peluang Magang & Kolaborasi Bisnis
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
+                            Halo, Saya <br class="hidden sm:inline" />
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-brand-600 to-sky-500 font-serif-title font-bold">
+                                Artika Dyah Rahmaningtyas
+                            </span>
+                        </h1>
+
+                        <p class="text-lg sm:text-xl text-slate-600 font-light max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Mahasiswa <span class="text-slate-900 font-semibold">S1 Manajemen Universitas Negeri Surabaya</span> dengan fokus kuat pada <span class="text-brand-700 font-semibold underline decoration-brand-300 underline-offset-4">Business Development</span> dan <span class="text-brand-700 font-semibold underline decoration-brand-300 underline-offset-4">Corporate Finance</span>. Menggabungkan logika sains dengan ketajaman strategi manajerial.
+                        </p>
+
+                        <!-- Highlights Pills -->
+                        <div class="flex flex-wrap gap-2.5 justify-center lg:justify-start pt-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 shadow-sm rounded-lg text-xs font-medium text-slate-700">
+                                <i data-lucide="award" class="w-4 h-4 text-brand-600"></i> Google Student Ambassador Batch 2
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 shadow-sm rounded-lg text-xs font-medium text-slate-700">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i> EF SET C2 Proficient (78/100)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 shadow-sm rounded-lg text-xs font-medium text-slate-700">
+                                <i data-lucide="globe" class="w-4 h-4 text-blue-600"></i> TOEFL Score 610
+                            </span>
+                        </div>
+
+                        <!-- CTA Actions -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#contact" class="px-7 py-3.5 rounded-xl font-semibold bg-brand-600 text-white hover:bg-brand-700 shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 transition duration-200 flex items-center gap-2.5">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Hubungi Saya
+                            </a>
+                            <a href="https://www.linkedin.com/in/rigathz" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-xl font-semibold bg-white border border-slate-300 text-slate-700 hover:border-brand-500 hover:text-brand-600 shadow-sm hover:shadow transition duration-200 flex items-center gap-2">
+                                <i data-lucide="linkedin" class="w-4 h-4 text-brand-600"></i>
+                                Kunjungi LinkedIn
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Profile Frame Card -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-md">
+                            <!-- Visual Ring Decor -->
+                            <div class="absolute -inset-1.5 bg-gradient-to-r from-brand-600 via-sky-400 to-brand-800 rounded-3xl blur-lg opacity-40 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+
+                            <div class="relative bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-100 space-y-6">
+                                
+                                <!-- Photo with Elegant Frame (GANTI FOTO ANDA PADA TAG IMG DI BAWAH INI) -->
+                                <div class="relative mx-auto w-52 h-64 sm:w-60 sm:h-72 rounded-2xl overflow-hidden border-4 border-brand-50 shadow-md group bg-slate-100">
+                                    <!-- ==============================================================
+                                         GANTI FILE/URL FOTO PADA src="" DI BAWAH INI KAPAN SAJA:
+                                         ============================================================== -->
+                                    <img src="photo_6294015049349140269_w (1).jpg" 
+                                         alt="Artika Dyah Rahmaningtyas" 
+                                         id="profileImg"
+                                         class="w-full h-full object-cover object-[center_68%] transition duration-500 group-hover:scale-105"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/400x500/0358a0/ffffff?text=Artika+Dyah';" />
+                                    
+                                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy-950/70 via-navy-900/30 to-transparent p-3 text-white text-xs text-center font-medium">
+                                        Surabaya, Indonesia
+                                    </div>
+                                </div>
+
+                                <div class="text-center space-y-1">
+                                    <h2 class="text-xl font-bold text-slate-900">Artika Dyah R.</h2>
+                                    <p class="text-sm font-medium text-brand-600">UNESA - S1 Manajemen (2024–2028)</p>
+                                    <p class="text-xs text-slate-500">Kelahiran 05 Juli 2005 &bull; Surabaya, Jawa Timur</p>
+                                </div>
+
+                                <!-- Contact Info Badges -->
+                                <div class="pt-2 border-t border-slate-100 space-y-2.5 text-xs text-slate-600">
+                                    <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 hover:bg-brand-50/50 transition">
+                                        <span class="flex items-center gap-2">
+                                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-600"></i>
+                                            <span class="truncate max-w-[200px]">Jl. Wisma Tengger XXI/14, Surabaya</span>
+                                        </span>
+                                        <button onclick="copyToClipboard('Jl. wisma tengger xxi/14', 'Alamat')" title="Salin Alamat" class="text-slate-400 hover:text-brand-600">
+                                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </div>
+                                    <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 hover:bg-brand-50/50 transition">
+                                        <span class="flex items-center gap-2">
+                                            <i data-lucide="phone" class="w-4 h-4 text-emerald-600"></i>
+                                            <span>0856-0887-6470</span>
+                                        </span>
+                                        <button onclick="copyToClipboard('085608876470', 'Nomor Telepon')" title="Salin Telepon" class="text-slate-400 hover:text-brand-600">
+                                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </div>
+                                    <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 hover:bg-brand-50/50 transition">
+                                        <span class="flex items-center gap-2 truncate">
+                                            <i data-lucide="mail" class="w-4 h-4 text-blue-600"></i>
+                                            <span class="truncate">artikadyah05@gmail.com</span>
+                                        </span>
+                                        <button onclick="copyToClipboard('artikadyah05@gmail.com', 'Email')" title="Salin Email" class="text-slate-400 hover:text-brand-600">
+                                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Overview Banner -->
+        <section class="border-y border-brand-100 bg-white py-10 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <div class="p-4 rounded-xl hover:bg-brand-50/60 transition duration-300">
+                        <div class="text-3xl lg:text-4xl font-extrabold text-brand-700 font-serif-title">610</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1 uppercase tracking-wider">TOEFL Score</div>
+                    </div>
+                    <div class="p-4 rounded-xl hover:bg-brand-50/60 transition duration-300">
+                        <div class="text-3xl lg:text-4xl font-extrabold text-brand-700 font-serif-title">C2</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1 uppercase tracking-wider">EF SET Proficient (78/100)</div>
+                    </div>
+                    <div class="p-4 rounded-xl hover:bg-brand-50/60 transition duration-300">
+                        <div class="text-3xl lg:text-4xl font-extrabold text-brand-700 font-serif-title">15+</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1 uppercase tracking-wider">Project, Diklat & Kompetisi</div>
+                    </div>
+                    <div class="p-4 rounded-xl hover:bg-brand-50/60 transition duration-300">
+                        <div class="text-3xl lg:text-4xl font-extrabold text-brand-700 font-serif-title">Komisi C</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1 uppercase tracking-wider">Staff Keuangan DPRD Jatim</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+                        Profil & Nilai
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-3 font-serif-title">Tentang Saya</h2>
+                    <div class="w-16 h-1 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                    <!-- Bio Card -->
+                    <div class="lg:col-span-2 bg-white rounded-2xl p-8 sm:p-10 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                        <div class="space-y-4 text-slate-600 leading-relaxed text-base sm:text-lg">
+                            <p>
+                                Saya adalah <span class="font-semibold text-slate-900">Mahasiswa aktif Jurusan S1 Manajemen di Universitas Negeri Surabaya</span> dengan fokus minat pada ranah <strong class="text-brand-700">Business Development</strong> dan <strong class="text-brand-700">Finance</strong>.
+                            </p>
+                            <p>
+                                Berbekal pondasi analitis dari latar belakang peminatan MIPA (Ilmu Pengetahuan Alam), saya terbiasa menelaah data secara runtut, objektif, dan logis untuk merumuskan formulasi strategi bisnis serta pengambilan keputusan manajerial yang tepat sasaran.
+                            </p>
+                            <p>
+                                Memiliki komitmen tinggi untuk terus mengasah kecakapan dalam riset pasar, analisis finansial, serta pemasaran digital modern. Siap memberikan kontribusi riil, adaptif, dan berorientasi hasil dalam dinamika profesional kerja maupun kolaborasi riset.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-slate-100">
+                            <div class="flex items-start gap-3">
+                                <div class="p-2.5 rounded-xl bg-brand-50 text-brand-700">
+                                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">Strategi Finansial & Bisnis</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">Berpengalaman di Komisi Keuangan DPRD Jatim & Divisi Keuangan Event</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="p-2.5 rounded-xl bg-brand-50 text-brand-700">
+                                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">Pikiran Logis & Saintifik</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">Kombinasi analisis kuantitatif matematika dan ilmu manajemen praktis</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Information Card -->
+                    <div class="bg-gradient-to-br from-brand-900 via-brand-800 to-navy-900 rounded-2xl p-8 text-white flex flex-col justify-between shadow-xl">
+                        <div>
+                            <h3 class="text-xl font-bold font-serif-title mb-6 flex items-center gap-2">
+                                <i data-lucide="user-check" class="w-5 h-5 text-brand-300"></i>
+                                Data Pribadi
+                            </h3>
+                            <ul class="space-y-4 text-sm text-brand-100">
+                                <li class="border-b border-brand-700/60 pb-3">
+                                    <span class="block text-xs uppercase text-brand-300 font-semibold">Nama Lengkap</span>
+                                    <span class="font-medium text-white text-base">Artika Dyah Rahmaningtyas</span>
+                                </li>
+                                <li class="border-b border-brand-700/60 pb-3">
+                                    <span class="block text-xs uppercase text-brand-300 font-semibold">Tanggal Lahir</span>
+                                    <span class="font-medium text-white">05 Juli 2005</span>
+                                </li>
+                                <li class="border-b border-brand-700/60 pb-3">
+                                    <span class="block text-xs uppercase text-brand-300 font-semibold">Domisili</span>
+                                    <span class="font-medium text-white">Surabaya, Jawa Timur, Indonesia</span>
+                                </li>
+                                <li class="pb-1">
+                                    <span class="block text-xs uppercase text-brand-300 font-semibold">Fokus Bidang</span>
+                                    <span class="font-medium text-white">Bisnis, Manajemen & Keuangan</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t border-brand-700/60">
+                            <a href="#contact" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white text-brand-900 font-semibold hover:bg-brand-50 transition text-sm">
+                                <i data-lucide="mail-plus" class="w-4 h-4"></i>
+                                Mulai Kerja Sama
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Achievements Section -->
+        <section id="experience" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+                        Rekam Jejak & Portofolio
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-3 font-serif-title">Pengalaman & Aktivitas</h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base">Pengalaman magang keparlemenan, kepengurusan organisasi kampus, kompetisi, serta pelatihan internasional.</p>
+                    <div class="w-16 h-1 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
+                    <button onclick="filterExperience('all')" class="exp-filter-btn active-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-brand-600 text-white shadow-sm" data-category="all">
+                        Semua Pengalaman
+                    </button>
+                    <button onclick="filterExperience('intern-org')" class="exp-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200" data-category="intern-org">
+                        Magang & Organisasi
+                    </button>
+                    <button onclick="filterExperience('competition')" class="exp-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200" data-category="competition">
+                        Kompetisi & Prestasi
+                    </button>
+                    <button onclick="filterExperience('training')" class="exp-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200" data-category="training">
+                        Pelatihan & Program Eksternal
+                    </button>
+                </div>
+
+                <!-- Grid of Experience Cards -->
+                <div id="experienceGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- DPRD Jawa Timur -->
+                    <div class="exp-card intern-org bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:border-brand-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-800">Magang Resmi</span>
+                                <span class="text-xs font-semibold text-slate-500">2025</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">DPRD Provinsi Jawa Timur</h3>
+                            <p class="text-xs text-brand-700 font-semibold mb-3">Staff Keuangan (Komisi C)</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Bertugas aktif dalam mendukung operasional administrasi dan peninjauan tata kelola keuangan pada Komisi C yang membidangi keuangan dan aset daerah di DPRD Jawa Timur.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500 font-medium">
+                            <i data-lucide="building-2" class="w-4 h-4 text-brand-600"></i>
+                            Pemerintahan & Keuangan Publik
+                        </div>
+                    </div>
+
+                    <!-- Google Student Ambassador -->
+                    <div class="exp-card intern-org bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:border-brand-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Prestise & Leadership</span>
+                                <span class="text-xs font-semibold text-slate-500">2026</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">Google Student Ambassador</h3>
+                            <p class="text-xs text-brand-700 font-semibold mb-3">Batch 2 Selected Representative</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Terpilih mewakili kampus dalam mengedukasi ekosistem teknologi, produktivitas, serta pemanfaatan produk teknologi Google bagi kalangan mahasiswa.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500 font-medium">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+                            Program Komunitas Global
+                        </div>
+                    </div>
+
+                    <!-- Imbusion 2025 -->
+                    <div class="exp-card intern-org competition bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:border-brand-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Manajemen Finansial</span>
+                                <span class="text-xs font-semibold text-slate-500">2025</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">IMBUSION 2025</h3>
+                            <p class="text-xs text-brand-700 font-semibold mb-3">Subkoor & Pengelola Keuangan Acara</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Mengelola cashflow dan budgeting pada International Management Business Competition (IMBUSION), menjaga akuntabilitas keuangan acara berskala internasional.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500 font-medium">
+                            <i data-lucide="dollar-sign" class="w-4 h-4 text-emerald-600"></i>
+                            Budgeting & Financial Tracking
+                        </div>
+                    </div>
+
+                    <!-- Koor Sie DDM (PPTD & REMBUG 2026) -->
+                    <div class="exp-card intern-org bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:border-brand-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">Kepemimpinan Acara</span>
+                                <span class="text-xs font-semibold text-slate-500">2026</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">Koordinator Sie DDM</h3>
+                            <p class="text-xs text-brand-700 font-semibold mb-3">Proker PPTD UNESA & REMBUG 2026</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Memimpin divisi Dokumentasi, Dekorasi, dan Multimedia dalam dua agenda strategis UNESA, mengarahkan tim kreatif untuk kelancaran eksekusi acara.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500 font-medium">
+                            <i data-lucide="users" class="w-4 h-4 text-indigo-600"></i>
+                            Creative Direction & Team Leadership
+                        </div>
+                    </div>
+
+                    <!-- Capital Market Community & Diklat Investor -->
+                    <div class="exp-card training bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:border-brand-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-100 text-cyan-800">Pasar Modal</span>
+                                <span class="text-xs font-semibold text-slate-500">2025</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">Capital Market Community (CMC)</h3>
+                            <p class="text-xs text-brand-700 font-semibold mb-3">Anggota Aktif & Peserta Diklat Investor</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Mendalami instrumen pasar modal, mekanisme investasi saham, analisis fundamental emiten, serta regulasi bursa efek melalui pelatihan intensif UKM CMC.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500 font-medium">
+                            <i data-lucide="line-chart" class="w-4 h-4 text-cyan-600"></i>
+                            Analisis Investasi & Pasar Saham
+                        </div>
+                    </div>
+
+                    <!-- Comvis IDX dan OJK -->
+                    <div class="exp-card training bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:border-brand-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-800">Kunjungan Industri</span>
+                                <span class="text-xs font-semibold text-slate-500">2025</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">Company Visit IDX & OJK</h3>
+                            <p class="text-xs text-brand-700 font-semibold mb-3">Peserta Kunjungan Studi Resmi</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Memperoleh wawasan langsung terkait mekanisme pengawasan jasa keuangan oleh OJK serta alur perdagangan saham di Bursa Efek Indonesia (IDX).
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500 font-medium">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-slate-600"></i>
+                            Regulasi & Ekosistem Finansial
+                        </div>
+                    </div>
+
+                    <!-- Go World Asia Futurepreneur & Ide Bisnis Nasional -->
+                    <div class="exp-card competition training bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:border-brand-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800">Entrepreneurship</span>
+                                <span class="text-xs font-semibold text-slate-500">2025</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">Go World Asia Futurepreneur</h3>
+                            <p class="text-xs text-brand-700 font-semibold mb-3">Selection Program & Kompetisi Ide Bisnis Nasional</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Peserta program seleksi wirausahawan masa depan tingkat Asia serta kompetitor dalam Kompetisi Ide Bisnis Tingkat Nasional dengan validasi model bisnis.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500 font-medium">
+                            <i data-lucide="briefcase" class="w-4 h-4 text-purple-600"></i>
+                            Business Modeling & Pitching
+                        </div>
+                    </div>
+
+                    <!-- Pelatihan & Summit di UNAIR -->
+                    <div class="exp-card training bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:border-brand-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Soft Skills</span>
+                                <span class="text-xs font-semibold text-slate-500">2025</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">Future Entrepreneur Summit & Public Speaking</h3>
+                            <p class="text-xs text-brand-700 font-semibold mb-3">Universitas Airlangga (UNAIR)</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Mengikuti rangkaian pelatihan kewirausahaan terpadu, summit bisnis, serta training public speaking intensif guna menunjang komunikasi persuasif.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500 font-medium">
+                            <i data-lucide="mic" class="w-4 h-4 text-amber-600"></i>
+                            Komunikasi & Negosiasi
+                        </div>
+                    </div>
+
+                    <!-- Latihan Karya Tulis Ilmiah & Skill Webinar -->
+                    <div class="exp-card training bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:border-brand-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800">Akademik & Riset</span>
+                                <span class="text-xs font-semibold text-slate-500">2025</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">Karya Tulis Ilmiah & Development Skill</h3>
+                            <p class="text-xs text-brand-700 font-semibold mb-3">UNESA & Webinar Manajerial</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Mengasah metodologi penelitian ilmiah dan penulisan terstruktur, serta mengikuti ragam seminar pengembangan keahlian manajemen kontemporer.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500 font-medium">
+                            <i data-lucide="book-open" class="w-4 h-4 text-teal-600"></i>
+                            Riset Kuantitatif & Kualitatif
+                        </div>
+                    </div>
+
+                    <!-- Insight Sinta English Olympiad -->
+                    <div class="exp-card competition bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:border-brand-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800">Penghargaan</span>
+                                <span class="text-xs font-semibold text-slate-500">2021</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">Insight Sinta Olimpiade Bahasa Inggris</h3>
+                            <p class="text-xs text-brand-700 font-semibold mb-3">Medali Copper (Perunggu)</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Meraih medali perunggu pada kompetisi olimpiade bahasa Inggris tingkat pelajar, menunjukkan kemahiran tata bahasa dan pemahaman bacaan tingkat lanjut.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500 font-medium">
+                            <i data-lucide="medal" class="w-4 h-4 text-orange-600"></i>
+                            English Proficiency Award
+                        </div>
+                    </div>
+
+                    <!-- Mathematics for Nature UNESA -->
+                    <div class="exp-card competition bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:border-brand-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">Olimpiade Sains</span>
+                                <span class="text-xs font-semibold text-slate-500">2019</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition">Mathematics for Nature</h3>
+                            <p class="text-xs text-brand-700 font-semibold mb-3">Peserta Olimpiade Matematika UNESA</p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Menguji daya analitis dan problem-solving numerik tingkat tinggi dalam kompetisi matematika formal yang diselenggarakan oleh Jurusan Matematika UNESA.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500 font-medium">
+                            <i data-lucide="binary" class="w-4 h-4 text-blue-600"></i>
+                            Keahlian Matematika & Logika
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Timeline Section -->
+        <section id="education" class="py-20 bg-slate-50 border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+                        Jalur Akademik
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-3 font-serif-title">Riwayat Pendidikan</h2>
+                    <div class="w-16 h-1 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="max-w-3xl mx-auto relative pl-8 border-l-2 border-brand-200 space-y-12">
+                    
+                    <!-- UNESA S1 -->
+                    <div class="relative group">
+                        <div class="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-brand-600 border-4 border-white shadow-md flex items-center justify-center"></div>
+                        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <h3 class="text-xl font-bold text-slate-900">Universitas Negeri Surabaya</h3>
+                                <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold border border-brand-200">2024 – 2028 (Aktif)</span>
+                            </div>
+                            <p class="text-brand-600 font-semibold text-sm mb-3">S1 Manajemen &bull; Fakultas Ekonomika dan Bisnis</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Mempelajari ilmu manajemen komprehensif dengan keahlian utama dalam analisis keuangan korporasi, strategi bisnis, evaluasi pasar, perilaku organisasi, serta kepemimpinan manajerial.
+                            </p>
+                            <div class="flex flex-wrap gap-2 text-xs">
+                                <span class="bg-slate-100 text-slate-700 font-medium px-2.5 py-1 rounded-md">Financial Analysis</span>
+                                <span class="bg-slate-100 text-slate-700 font-medium px-2.5 py-1 rounded-md">Strategic Planning</span>
+                                <span class="bg-slate-100 text-slate-700 font-medium px-2.5 py-1 rounded-md">Business Law & Ethics</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SMAN 11 SURABAYA -->
+                    <div class="relative group">
+                        <div class="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-slate-300 border-4 border-white shadow-md flex items-center justify-center"></div>
+                        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <h3 class="text-xl font-bold text-slate-900">SMA Negeri 11 Surabaya</h3>
+                                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">2020 – 2023</span>
+                            </div>
+                            <p class="text-brand-600 font-semibold text-sm mb-3">Peminatan MIPA (Matematika & Ilmu Pengetahuan Alam)</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Membangun kerangka berpikir logis, daya kalkulasi kuantitatif, serta metode pemecahan masalah secara terstruktur yang menjadi landasan kuat dalam analisis bisnis.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Languages Section -->
+        <section id="skills" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+                        Keahlian & Kompetensi
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-3 font-serif-title">Skillset & Kemampuan Bahasa</h2>
+                    <div class="w-16 h-1 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                    
+                    <!-- Professional & Soft Skills -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 space-y-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Keahlian Inti (Core Skills)</h3>
+                                <p class="text-xs text-slate-500">Pilar kemampuan operasional dan kepemimpinan</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+                                    <span>Management & Organizational Skills</span>
+                                    <span class="text-brand-600">Tinggi</span>
+                                </div>
+                                <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                    <div class="bg-brand-600 h-2.5 rounded-full w-[90%] transition-all duration-500"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+                                    <span>Critical & Analytical Thinking</span>
+                                    <span class="text-brand-600">Tinggi</span>
+                                </div>
+                                <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                    <div class="bg-brand-600 h-2.5 rounded-full w-[92%] transition-all duration-500"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+                                    <span>Financial Planning & Budgeting</span>
+                                    <span class="text-brand-600">Mahir</span>
+                                </div>
+                                <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                    <div class="bg-brand-600 h-2.5 rounded-full w-[88%] transition-all duration-500"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+                                    <span>Digital Marketing & Communication</span>
+                                    <span class="text-brand-600">Aktif</span>
+                                </div>
+                                <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                    <div class="bg-brand-600 h-2.5 rounded-full w-[85%] transition-all duration-500"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+                                    <span>Leadership & Event Coordination</span>
+                                    <span class="text-brand-600">Berpengalaman</span>
+                                </div>
+                                <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                    <div class="bg-brand-600 h-2.5 rounded-full w-[89%] transition-all duration-500"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skill Tags -->
+                        <div class="pt-4 border-t border-slate-200 flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700">Business Strategy</span>
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700">Public Speaking</span>
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700">Team Leadership</span>
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700">Financial Reports</span>
+                            <span class="px-3 py-1 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700">Creativity</span>
+                        </div>
+                    </div>
+
+                    <!-- Language Mastery Card -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 space-y-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center">
+                                <i data-lucide="globe-2" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Kemampuan Bahasa</h3>
+                                <p class="text-xs text-slate-500">Standar sertifikasi bahasa berskala internasional</p>
+                            </div>
+                        </div>
+
+                        <!-- English Card Box -->
+                        <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-sm space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-slate-900">Bahasa Inggris (English)</span>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">C2 Proficient</span>
+                            </div>
+                            <p class="text-xs text-slate-600">
+                                Sangat fasih dalam komunikasi profesional, negosiasi bisnis, penulisan laporan akademik, dan forum internasional.
+                            </p>
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-100 text-center">
+                                    <span class="block text-xs text-slate-500 font-medium">Skor TOEFL</span>
+                                    <span class="text-xl font-bold text-brand-700 font-serif-title">610</span>
+                                </div>
+                                <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-100 text-center">
+                                    <span class="block text-xs text-slate-500 font-medium">EF SET Standard</span>
+                                    <span class="text-xl font-bold text-brand-700 font-serif-title">78 / 100</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Indonesian Card Box -->
+                        <div class="bg-white p-5 rounded-xl border border-slate-200/90 shadow-sm space-y-2">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-slate-900">Bahasa Indonesia</span>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-blue-100 text-blue-800 text-xs font-bold">Native Speaker</span>
+                            </div>
+                            <p class="text-xs text-slate-600">
+                                Penutur asli dengan keahlian tata bahasa baku, penulisan karya tulis ilmiah, dan artikulasi public speaking yang formal.
+                            </p>
+                        </div>
+
+                        <!-- Certificate Badge Quote -->
+                        <div class="p-4 rounded-xl bg-brand-50 border border-brand-200 text-brand-900 flex items-center gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-brand-600 flex-shrink-0"></i>
+                            <span class="text-xs font-medium leading-relaxed">
+                                Terverifikasi memegang sertifikasi EF SET Standard English Test serta peraih Bronze Medal Insight Sinta Olimpiade Bahasa Inggris.
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+            <!-- Background Glow -->
+            <div class="absolute -top-32 -left-32 w-96 h-96 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="max-w-3xl mx-auto text-center mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-300 bg-brand-900/60 px-3 py-1 rounded-full border border-brand-700">
+                        Ayo Terhubung
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 font-serif-title">Kontak & Kolaborasi</h2>
+                    <p class="text-slate-300 mt-2 text-sm sm:text-base">Siap mendiskusikan peluang kerja, proyek bisnis, riset, atau program magang.</p>
+                    <div class="w-16 h-1 bg-brand-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Direct Info Cards -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-navy-800/80 backdrop-blur-md p-6 rounded-2xl border border-slate-700 hover:border-brand-500 transition duration-300">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-brand-600/30 text-brand-400 flex items-center justify-center">
+                                        <i data-lucide="mail" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold block">Email Resmi</span>
+                                        <a href="mailto:artikadyah05@gmail.com" class="text-white hover:text-brand-300 font-medium text-sm sm:text-base break-all">
+                                            artikadyah05@gmail.com
+                                        </a>
+                                    </div>
+                                </div>
+                                <button onclick="copyToClipboard('artikadyah05@gmail.com', 'Email')" class="p-2 text-slate-400 hover:text-white" title="Salin Email">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-navy-800/80 backdrop-blur-md p-6 rounded-2xl border border-slate-700 hover:border-brand-500 transition duration-300">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                        <i data-lucide="phone-call" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold block">Telepon / WhatsApp</span>
+                                        <a href="https://wa.me/6285608876470" target="_blank" class="text-white hover:text-emerald-300 font-medium text-sm sm:text-base">
+                                            +62 856-0887-6470
+                                        </a>
+                                    </div>
+                                </div>
+                                <button onclick="copyToClipboard('085608876470', 'Nomor Telepon')" class="p-2 text-slate-400 hover:text-white" title="Salin Telepon">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-navy-800/80 backdrop-blur-md p-6 rounded-2xl border border-slate-700 hover:border-brand-500 transition duration-300">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center">
+                                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold block">LinkedIn Network</span>
+                                        <a href="https://www.linkedin.com/in/rigathz" target="_blank" rel="noopener noreferrer" class="text-white hover:text-brand-300 font-medium text-sm sm:text-base">
+                                            linkedin.com/in/rigathz
+                                        </a>
+                                    </div>
+                                </div>
+                                <a href="https://www.linkedin.com/in/rigathz" target="_blank" rel="noopener noreferrer" class="p-2 text-slate-400 hover:text-white" title="Buka LinkedIn">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="bg-navy-800/80 backdrop-blur-md p-6 rounded-2xl border border-slate-700">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-slate-700/50 text-slate-300 flex items-center justify-center">
+                                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold block">Alamat Tempat Tinggal</span>
+                                    <span class="text-white font-medium text-sm">
+                                        Jl. Wisma Tengger XXI/14, Surabaya, Jawa Timur
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Message Form -->
+                    <div class="lg:col-span-7 bg-white text-slate-800 p-8 sm:p-10 rounded-2xl shadow-2xl">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 font-serif-title">Kirim Pesan Langsung</h3>
+                        <p class="text-xs text-slate-500 mb-6">Formulir ini akan otomatis membuka email client Anda dengan format terstruktur.</p>
+
+                        <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5" for="senderName">Nama Lengkap</label>
+                                    <input type="text" id="senderName" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5" for="senderOrg">Instansi / Perusahaan</label>
+                                    <input type="text" id="senderOrg" placeholder="Contoh: PT. Inovasi Bisnis" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5" for="senderSubject">Subjek / Keperluan</label>
+                                <input type="text" id="senderSubject" required placeholder="Peluang Magang / Kolaborasi Proyek / Undangan" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5" for="senderMessage">Pesan Detail</label>
+                                <textarea id="senderMessage" rows="4" required placeholder="Tuliskan pesan atau penawaran kerja sama Anda di sini..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl font-bold bg-brand-600 hover:bg-brand-700 text-white transition duration-200 shadow-md flex items-center justify-center gap-2 text-sm uppercase tracking-wider">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Kirim Pesan Email
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-brand-600 text-white flex items-center justify-center font-bold text-xs">A</div>
+                <span class="text-slate-300 font-semibold">&copy; 2026 Artika Dyah Rahmaningtyas. Seluruh Hak Dilindungi.</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <span>S1 Manajemen Universitas Negeri Surabaya</span>
+                <span>Surabaya, Indonesia</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Responsive Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Filter Experience Logic
+        function filterExperience(category) {
+            const cards = document.querySelectorAll('.exp-card');
+            const buttons = document.querySelectorAll('.exp-filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-category') === category) {
+                    btn.classList.add('bg-brand-600', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                } else {
+                    btn.classList.remove('bg-brand-600', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-slate-100', 'text-slate-700');
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Custom Toast Notification (Safe replacement for alert)
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('translate-y-32', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-32', 'opacity-0');
+            }, 3000);
+        }
+
+        // Salin ke Clipboard (iframe safe)
+        function copyToClipboard(text, label) {
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand("copy");
+                showToast(`${label} berhasil disalin ke papan klip!`);
+            } catch (err) {
+                showToast(`Gagal menyalin teks.`);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Handler Formulir Kontak
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value;
+            const org = document.getElementById('senderOrg').value;
+            const subject = document.getElementById('senderSubject').value;
+            const msg = document.getElementById('senderMessage').value;
+
+            const mailSubject = encodeURIComponent(`[Portofolio Inquiry] ${subject} - ${name} (${org || 'Individu'})`);
+            const mailBody = encodeURIComponent(`Halo Artika,\n\nNama: ${name}\nInstansi: ${org || '-'}\n\nPesan:\n${msg}\n\nSalam,\n${name}`);
+
+            window.location.href = `mailto:artikadyah05@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+            showToast('Membuka aplikasi email untuk pengiriman...');
+        }
+    </script>
+</body>
+</html>
